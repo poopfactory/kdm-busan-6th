@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F4EE" />
+  <title>Thank you, 6기 — KDM+ 부산 롤링페이퍼</title>
+  <meta name="description" content="KDM+ 부산 7기가 6기에게 보내는 롤링페이퍼" />
+  <meta property="og:title" content="Thank you, 6기 — KDM+ 부산 롤링페이퍼" />
+  <meta property="og:description" content="7기가 한 장씩 붙인 마음. 내 이름의 보드를 찾아 열어보세요." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1F24'/%3E%3Cpath d='M9 6l5.5 19 2.4-7.4L24 15z' fill='%23094EE3' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#boards">본문으로 건너뛰기</a>
+
+  <!-- ===== Intro: 7기 cursors build the page ===== -->
+  <div id="intro" class="intro" hidden aria-hidden="true">
+    <div class="ig-stage"></div>
+    <div class="ig-cursors"></div>
+    <div class="ig-bar">
+      <div class="ig-status mono"><i class="ig-dot"></i><span class="ig-text">Connecting 7기…</span></div>
+      <div class="ig-prog mono"><span class="ig-pct">0</span>%</div>
+      <button class="ig-skip mono" type="button">Skip <kbd>Esc</kbd></button>
+    </div>
+  </div>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="처음으로">
+      <img class="brand-logo" src="assets/kdm-plus-logo.png" alt="KDM+ Korea Design Membership Plus" width="1033" height="226" />
+    </a>
+    <div class="topbar-right">
+      <span class="presence" aria-hidden="true"></span>
+      <span class="chip mono">Busan · 6th</span>
+    </div>
+  </header>
+
+  <!-- ===== Home ===== -->
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow mono rv" style="--d:0">Rolling Paper <span class="sep">/</span> 2026.12 <span class="sep">/</span> Busan</p>
+      <h1 class="hero-title">
+        <span class="ht-1 rv" style="--d:1">Thank you,</span>
+        <span class="ht-2 rv" style="--d:2">
+          <span class="sel" id="selTarget">6기<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><span class="sel-size mono">6th cohort</span></span>
+          <span>선배님들</span>
+        </span>
+      </h1>
+      <p class="hero-sub rv" style="--d:3">KDM+ 부산 7기가 한 장씩 꾹꾹 눌러 붙인 마음이에요.<br class="br-d" /> 내 이름이 적힌 보드를 찾아, <b>생년월일 6자리</b>로 열어보세요.</p>
+      <dl class="stats rv" style="--d:4">
+        <div><dt class="mono">Boards</dt><dd id="statBoards">12</dd></div>
+        <div><dt class="mono">Notes</dt><dd id="statNotes">0</dd></div>
+        <div><dt class="mono">Writers</dt><dd id="statWriters">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="boards" id="boards" aria-labelledby="boardsTitle">
+      <div class="sec-head rv" style="--d:5">
+        <h2 id="boardsTitle"><span class="mono">Layers</span> 6기의 보드</h2>
+        <p class="mono sec-meta"><span id="frameCount">12</span> frames · locked</p>
+      </div>
+      <ol class="frames" id="frames"></ol>
+    </section>
+
+    <footer class="foot">
+      <img class="foot-logo" src="assets/kdm-plus-logo.png" alt="KDM+ Korea Design Membership Plus" width="1033" height="226" loading="lazy" />
+      <p class="foot-line"><span class="serif">with love,</span> KDM+ 부산 7기</p>
+      <ul class="foot-writers" id="footWriters" aria-label="7기 명단"></ul>
+      <button class="ghost-btn mono" id="replayIntro" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        인트로 다시 보기
+      </button>
+    </footer>
+  </main>
+
+  <!-- ===== Board ===== -->
+  <main id="board" hidden>
+    <div class="bd-head">
+      <a class="back" href="#" aria-label="모든 보드로 돌아가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>All boards</span>
+      </a>
+      <p class="crumb mono"><span id="bdFrame">Frame 01</span> <span class="sep">/</span> <span id="bdEn"></span></p>
+      <h1 class="bd-title"><span id="bdName">이름</span><span class="bd-to">에게</span></h1>
+      <div class="bd-meta">
+        <p class="mono"><span id="bdCount">0</span> / <span id="bdTotal">0</span> notes stuck</p>
+        <button class="ghost-btn mono" id="bdReplay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          다시 붙이기
+        </button>
+      </div>
+    </div>
+    <div class="bd-canvas" id="bdCanvas">
+      <div class="bd-label mono"><span class="dot"></span><span id="bdLabel">board</span></div>
+      <div class="notes" id="notes"></div>
+    </div>
+    <p class="bd-end mono">— end of board —</p>
+  </main>
+
+  <!-- ===== Lock dialog ===== -->
+  <div class="overlay" id="lock" hidden>
+    <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+      <p class="lock-label mono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="lockFrame">Frame 01</span> · locked</p>
+      <h2 id="lockTitle"><span id="lockName">이름</span>님의 보드</h2>
+      <p class="lock-help">생년월일 6자리를 입력해 주세요 <span class="mono">YYMMDD</span></p>
+      <form id="lockForm" autocomplete="off" novalidate>
+        <label class="pin" for="pinInput">
+          <span class="sr-only">생년월일 6자리</span>
+          <input id="pinInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="go" />
+          <span class="pin-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </label>
+        <p class="lock-err" id="lockErr" role="alert" aria-live="assertive"></p>
+        <div class="lock-actions">
+          <button type="button" class="btn btn-ghost" id="lockCancel">취소</button>
+          <button type="submit" class="btn btn-primary" id="lockSubmit">보드 열기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Note viewer ===== -->
+  <div class="overlay" id="viewer" hidden>
+    <div class="viewer-card" role="dialog" aria-modal="true" aria-label="편지 크게 보기">
+      <button class="viewer-close" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="viewer-text" id="viewerText"></p>
+      <p class="viewer-from" id="viewerFrom"></p>
+    </div>
+  </div>
+
+  <div id="swarm" class="swarm" aria-hidden="true"></div>
+
+  <script src="hash.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
