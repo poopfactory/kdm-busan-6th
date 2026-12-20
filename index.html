@@ -1,146 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6F4EE" />
-  <title>Thank you, 6기 — KDM+ 부산 롤링페이퍼</title>
-  <meta name="description" content="KDM+ 부산 7기가 6기에게 보내는 롤링페이퍼" />
-  <meta property="og:title" content="Thank you, 6기 — KDM+ 부산 롤링페이퍼" />
-  <meta property="og:description" content="7기가 한 장씩 붙인 마음. 내 이름의 보드를 찾아 열어보세요." />
-  <meta name="robots" content="noindex" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1F24'/%3E%3Cpath d='M9 6l5.5 19 2.4-7.4L24 15z' fill='%23094EE3' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="KDM+ Busan 6th cohort graduation. Momentum from the 7th cohort.">
+  <title>KDM+ BUSAN — GRADUATION 2026</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#boards">본문으로 건너뛰기</a>
-
-  <!-- ===== Intro: 7기 cursors build the page ===== -->
-  <div id="intro" class="intro" hidden aria-hidden="true">
-    <div class="ig-stage"></div>
-    <div class="ig-cursors"></div>
-    <div class="ig-bar">
-      <div class="ig-status mono"><i class="ig-dot"></i><span class="ig-text">Connecting 7기…</span></div>
-      <div class="ig-prog mono"><span class="ig-pct">0</span>%</div>
-      <button class="ig-skip mono" type="button">Skip <kbd>Esc</kbd></button>
-    </div>
-  </div>
-
-  <!-- ===== Top bar ===== -->
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="처음으로">
-      <img class="brand-logo" src="assets/kdm-plus-logo.png" alt="KDM+ Korea Design Membership Plus" width="1033" height="226" />
-    </a>
-    <div class="topbar-right">
-      <span class="presence" aria-hidden="true"></span>
-      <span class="chip mono">Busan · 6th</span>
-    </div>
-  </header>
-
-  <!-- ===== Home ===== -->
-  <main id="home">
-    <section class="hero">
-      <p class="eyebrow mono rv" style="--d:0">Rolling Paper <span class="sep">/</span> 2026.12 <span class="sep">/</span> Busan</p>
-      <h1 class="hero-title">
-        <span class="ht-1 rv" style="--d:1">Thank you,</span>
-        <span class="ht-2 rv" style="--d:2">
-          <span class="sel" id="selTarget">6기<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><span class="sel-size mono">6th cohort</span></span>
-          <span>선배님들</span>
-        </span>
-      </h1>
-      <p class="hero-sub rv" style="--d:3">KDM+ 부산 7기가 한 장씩 꾹꾹 눌러 붙인 마음이에요.<br class="br-d" /> 내 이름이 적힌 보드를 찾아, <b>생년월일 6자리</b>로 열어보세요.</p>
-      <dl class="stats rv" style="--d:4">
-        <div><dt class="mono">Boards</dt><dd id="statBoards">12</dd></div>
-        <div><dt class="mono">Notes</dt><dd id="statNotes">0</dd></div>
-        <div><dt class="mono">Writers</dt><dd id="statWriters">0</dd></div>
-      </dl>
-    </section>
-
-    <section class="boards" id="boards" aria-labelledby="boardsTitle">
-      <div class="sec-head rv" style="--d:5">
-        <h2 id="boardsTitle"><span class="mono">Layers</span> 6기의 보드</h2>
-        <p class="mono sec-meta"><span id="frameCount">12</span> frames · locked</p>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="cursor-trail" aria-hidden="true"></div>
+  <div class="cursor-horse" aria-hidden="true"></div>
+  <header class="site-header"><a href="#intro">KDM+ BUSAN</a><span>GRADUATION 2026</span><a href="#profiles">[ 06 ] ↗</a></header>
+  <main>
+    <section class="intro scroll-stage" id="intro" aria-label="Introduction"><div class="stage-sticky intro-inner">
+      <h1>KDM+ BUSAN<br>GRADUATION 2026<br><br><br>CONGRATULATIONS,<br>6TH COHORT!</h1>
+      <p class="scroll-cue">SCROLL TO BEGIN <span>↓</span></p>
+    </div></section>
+    <section class="sequence scroll-stage" id="sequence" aria-label="Accumulated momentum"><div class="stage-sticky sequence-inner">
+      <h2 class="side-label">ACCUMULATED<br>MOMENTUM</h2>
+      <div class="sequence-viewport"><div class="sequence-track" id="sequence-track"><div class="sequence-cycle">
+        <div class="sequence-pair"><p>INDUSTRY COLLABORATIONS<br><br>BMW DESIGNWORKS<br>LG ELECTRONICS<br>LG H&amp;H<br>SK INTELLIX<br>HANSSEM<br>SPC</p><p lang="ko">산학협력<br><br>BMW 디자인웍스<br>LG전자<br>LG생활건강<br>SK인텔릭스<br>한샘<br>SPC</p></div>
+        <div class="sequence-pair"><p>WORKSHOPS &amp; EDUCATION<br><br>GANG STUDIO_WORKSHOP<br>KO SEONGCHAN_WORKSHOP<br>JINWOOK LEE_BEBOP WORKSHOP<br>LEE HYOJUNG_WORKSHOP<br>SUNG JUNGKI_DESIGN EDUCATION</p><p lang="ko">워크숍 및 교육<br><br>강스튜디오_워크숍<br>고성찬_워크숍<br>이진욱_비밥 워크숍<br>이효정_워크숍<br>성정기_디자인 교육</p></div>
+        <div class="sequence-pair"><p>DESIGN COMPETITIONS<br><br>SPARK DESIGN AWARDS</p><p lang="ko">디자인 공모전<br><br>스파크 디자인 어워드</p></div>
+        <div class="sequence-pair"><p>DESIGN EXPERIENCES<br><br>DESIGN RESEARCH<br>CONCEPT DEVELOPMENT<br>DESIGN EXPLORATION<br>PROTOTYPING<br>MATERIAL EXPLORATION<br>DESIGN PRESENTATIONS<br>EXHIBITIONS</p><p lang="ko">디자인 경험<br><br>디자인 리서치<br>콘셉트 개발<br>디자인 탐구<br>프로토타이핑<br>소재 탐구<br>디자인 발표<br>전시</p></div>
+        <div class="sequence-pair"><p>BEYOND THE OUTCOMES<br><br>COUNTLESS SKETCHES<br>ENDLESS ITERATIONS<br>SHARED PERSPECTIVES<br>CONVERSATIONS<br>EXPERIMENTS<br>CHALLENGES<br>DISCOVERIES<br>ACHIEVEMENTS</p><p lang="ko">결과물 그 너머<br><br>수많은 스케치<br>끊임없는 반복과 개선<br>서로 나눈 관점<br>대화<br>실험<br>도전<br>발견<br>성취</p></div>
+      </div></div></div><p class="sequence-counter">01 / 06</p>
+    </div></section>
+    <section class="sequence-end" aria-label="Sequence closing"><p class="side-label">ACCUMULATED<br><span class="bridge-origin">Momentum</span></p><p>EVERY EXPERIENCE.<br>EVERY EXPERIMENT.<br>EVERY ACHIEVEMENT.<br><br>ALL IN MOTION.<br><br>[ 06 ] ───────────────→ ...</p></section>
+    <div class="momentum-bridge" aria-hidden="true">Momentum</div>
+    <section class="momentum-definition scroll-stage" id="momentum" aria-label="Momentum definition"><div class="stage-sticky definition-inner">
+      <h2 class="definition-title">Momentum</h2>
+      <p class="definition-term" lang="ko">운동량</p>
+      <p class="definition-en">A physical quantity defined by the product of mass and velocity.<br>Through the concept of momentum, we explore the depth of experience accumulated throughout KDM+<br>and the individual directions of the 6th cohort.<br>Their unique experiences and abilities shape momentum of different magnitudes and directions.</p>
+      <p class="definition-ko" lang="ko">움직이는 물체의 질량과 속도의 곱으로 정의되는 물리적 개념입니다.<br>6기분들이 KDM+에서 축적해 온 경험의 깊이와 각자가 지닌 방향성을 운동량이라는 개념으로 바라보았습니다.<br>저마다의 경험과 역량이 모여 각기 다른 크기와 방향의 운동량을 만들어 냅니다.</p>
+    </div></section>
+    <section class="celebration-visual scroll-stage" aria-label="Momentum in motion"><div class="stage-sticky celebration-visual-inner">
+      <div class="celebration-image-window"><img src="assets/momentum-wide.png" alt="A person poised to move forward"></div>
+      <div class="celebration-scrim" aria-hidden="true"></div>
+      <div class="celebration-message"><p>Movement does not follow a single form.<br>Each of us finds our own way to move forward.</p><p lang="ko">움직임에는 정해진 형태가 없습니다.<br>저마다 자신만의 방식으로 앞으로 나아갑니다.</p></div>
+      <p class="visual-continue-cue">SCROLL TO CONTINUE ↓</p>
+    </div></section>
+    <section class="celebration-three" aria-label="Paths forward"><div class="celebration-three-inner">
+      <h2>Momentum</h2>
+      <p class="celebration-three-en">The momentum built over time does not end with graduation.<br>With your distinct perspectives and talents,<br>we celebrate the paths you will continue to shape in your own ways.</p>
+      <p class="celebration-three-ko" lang="ko">지금까지 쌓아 온 힘은 수료와 함께 멈추지 않습니다.<br>각기 다른 시선과 고유한 역량을 지닌 6기분들이<br>자신만의 방향으로 이어갈 다음 움직임을 응원합니다.</p>
+      <img class="collage-left" src="assets/celebration-3-left.png" alt="">
+      <img class="collage-main" src="assets/celebration-3-main.png" alt="">
+      <img class="collage-right" src="assets/celebration-3-right.png" alt="">
+      <p class="collage-poem" aria-label="The next step carries the weight of every step before it."><span>The</span><span>next</span><span>step</span><span>carries</span><span>the</span><span>weight</span><span class="poem-gap" aria-hidden="true"></span><span>of</span><span>every</span><span>step</span><span>before</span><span>it.</span></p>
+    </div></section>
+    <section class="rolling scroll-stage" id="rolling-paper" aria-label="Rolling paper introduction"><div class="stage-sticky rolling-inner">
+      <div class="rolling-copy"><h2>A Little More Momentum</h2><p>Every experience and achievement along the way<br>adds to the momentum that carries you forward.<br><br>To add a little more to that momentum,<br>the 7th cohort has gathered their thoughts and wishes<br>in a rolling paper for each of you.</p><p lang="ko">지금까지 쌓아 온 수많은 경험과 성취는<br>앞으로 나아가는 또 하나의 힘이 됩니다.<br><br>6기분들의 계속될 움직임에 작은 힘을 더하고자,<br>7기의 마음을 한 장의 롤링페이퍼에 담았습니다.</p></div>
+      <p class="rolling-cue">KEEP SCROLLING ↓</p>
+    </div></section>
+    <section class="profile-transition name-transition scroll-stage" aria-label="7th cohort names and profile transition"><div class="stage-sticky profile-transition-inner name-field">
+      <canvas class="binary-canvas" aria-hidden="true"></canvas>
+      <span class="solid-number" data-text="[ 06 ]" aria-hidden="true">[ 06 ]</span>
+      <div class="name-chips" aria-label="7th cohort">
+        <span class="name-chip">Juyeon Kang</span><span class="name-chip">Jinyeong Ahn</span><span class="name-chip">Suhyeon Kim</span><span class="name-chip">Yeonju Kim</span><span class="name-chip">Jungwon Kim</span>
+        <span class="name-chip">Jisu Kim</span><span class="name-chip">Seongbeen Park</span><span class="name-chip">Jieun Baek</span><span class="name-chip">Yeonwoo Song</span><span class="name-chip">Minseok Shin</span>
+        <span class="name-chip">Hyunseok Shin</span><span class="name-chip">Jeongmin Ok</span><span class="name-chip">Gaeun Lee</span><span class="name-chip">Taemin Lee</span><span class="name-chip">Seoeun Jang</span>
       </div>
-      <ol class="frames" id="frames"></ol>
-    </section>
-
-    <footer class="foot">
-      <img class="foot-logo" src="assets/kdm-plus-logo.png" alt="KDM+ Korea Design Membership Plus" width="1033" height="226" loading="lazy" />
-      <p class="foot-line"><span class="serif">with love,</span> KDM+ 부산 7기</p>
-      <ul class="foot-writers" id="footWriters" aria-label="7기 명단"></ul>
-      <button class="ghost-btn mono" id="replayIntro" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        인트로 다시 보기
-      </button>
-    </footer>
-  </main>
-
-  <!-- ===== Board ===== -->
-  <main id="board" hidden>
-    <div class="bd-head">
-      <a class="back" href="#" aria-label="모든 보드로 돌아가기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>All boards</span>
-      </a>
-      <p class="crumb mono"><span id="bdFrame">Frame 01</span> <span class="sep">/</span> <span id="bdEn"></span></p>
-      <h1 class="bd-title"><span id="bdName">이름</span><span class="bd-to">에게</span></h1>
-      <div class="bd-meta">
-        <p class="mono"><span id="bdCount">0</span> / <span id="bdTotal">0</span> notes stuck</p>
-        <button class="ghost-btn mono" id="bdReplay" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          다시 붙이기
-        </button>
+    </div></section>
+    <section class="profiles scroll-stage" id="profiles" aria-label="6th cohort profiles"><div class="stage-sticky profile-sticky">
+      <div class="profile-heading"><span>[ 06 ]</span><span>6TH COHORT / 12 PEOPLE</span><span>SCROLL →</span></div>
+      <div class="profile-track" id="profile-track"><div class="profile-origin"><span>[ 06 ]</span><i></i><span>→</span></div>
+        <a class="profile-card p1" href="letter.html?to=01"><small>[ 01 ]</small><h3>Bokyeong<br>Kwon</h3><p lang="ko">권보경</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p2" href="letter.html?to=02"><small>[ 02 ]</small><h3>Geonhwa<br>Park</h3><p lang="ko">박건화</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p3" href="letter.html?to=03"><small>[ 03 ]</small><h3>Yumin<br>Seok</h3><p lang="ko">석유민</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p4" href="letter.html?to=04"><small>[ 04 ]</small><h3>Minho<br>Son</h3><p lang="ko">손민호</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p5" href="letter.html?to=05"><small>[ 05 ]</small><h3>Seunghun<br>Lee</h3><p lang="ko">이승훈</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p6" href="letter.html?to=06"><small>[ 06 ]</small><h3>Seungjun<br>Ji</h3><p lang="ko">지승준</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p7" href="letter.html?to=07"><small>[ 07 ]</small><h3>Gyeongsu<br>Eun</h3><p lang="ko">은경수</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p8" href="letter.html?to=08"><small>[ 08 ]</small><h3>Yejin<br>Lee</h3><p lang="ko">이예진</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p9" href="letter.html?to=09"><small>[ 09 ]</small><h3>Jiwon<br>Lee</h3><p lang="ko">이지원</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p10" href="letter.html?to=10"><small>[ 10 ]</small><h3>Jihyun<br>Lee</h3><p lang="ko">이지현</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p11" href="letter.html?to=11"><small>[ 11 ]</small><h3>Jisoo<br>Jung</h3><p lang="ko">정지수</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <a class="profile-card p12" href="letter.html?to=12"><small>[ 12 ]</small><h3>Yeeun<br>Han</h3><p lang="ko">한예은</p><span class="profile-open">OPEN LETTER ↗</span></a>
+        <div class="profile-finish">12 / 12<br>THE MOMENTUM CONTINUES. ↗</div>
       </div>
-    </div>
-    <div class="bd-canvas" id="bdCanvas">
-      <div class="bd-label mono"><span class="dot"></span><span id="bdLabel">board</span></div>
-      <div class="notes" id="notes"></div>
-    </div>
-    <p class="bd-end mono">— end of board —</p>
-  </main>
-
-  <!-- ===== Lock dialog ===== -->
-  <div class="overlay" id="lock" hidden>
-    <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-      <p class="lock-label mono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="lockFrame">Frame 01</span> · locked</p>
-      <h2 id="lockTitle"><span id="lockName">이름</span>님의 보드</h2>
-      <p class="lock-help">생년월일 6자리를 입력해 주세요 <span class="mono">YYMMDD</span></p>
-      <form id="lockForm" autocomplete="off" novalidate>
-        <label class="pin" for="pinInput">
-          <span class="sr-only">생년월일 6자리</span>
-          <input id="pinInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="go" />
-          <span class="pin-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        </label>
-        <p class="lock-err" id="lockErr" role="alert" aria-live="assertive"></p>
-        <div class="lock-actions">
-          <button type="button" class="btn btn-ghost" id="lockCancel">취소</button>
-          <button type="submit" class="btn btn-primary" id="lockSubmit">보드 열기</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===== Note viewer ===== -->
-  <div class="overlay" id="viewer" hidden>
-    <div class="viewer-card" role="dialog" aria-modal="true" aria-label="편지 크게 보기">
-      <button class="viewer-close" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <p class="viewer-text" id="viewerText"></p>
-      <p class="viewer-from" id="viewerFrom"></p>
-    </div>
-  </div>
-
-  <div id="swarm" class="swarm" aria-hidden="true"></div>
-
-  <script src="hash.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+    </div></section>
+  </main><script src="script.js"></script>
+</body></html>

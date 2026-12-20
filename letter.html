@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ROLLING PAPER — KDM+ BUSAN</title>
+  <link rel="stylesheet" href="letter.css">
+</head>
+<body>
+  <header class="letter-header"><a href="index.html#profiles" aria-label="프로필로 돌아가기">← BACK TO [ 06 ]</a><span>KDM+ BUSAN / GRADUATION 2026</span><span>PRIVATE LETTERS</span></header>
+  <main>
+    <section class="lock-view" id="lock-view" aria-labelledby="recipient-name">
+      <div class="frame-mark" aria-hidden="true"><span>FRAME / 06</span></div>
+      <p class="eyebrow">A LITTLE MORE MOMENTUM <span>↗</span></p>
+      <div class="lock-content">
+        <p class="recipient-index" id="recipient-index">[ 00 ] / 12</p>
+        <h1 id="recipient-name">ROLLING<br>PAPER</h1>
+        <p class="recipient-ko" id="recipient-ko"></p>
+        <p class="lock-description">A few words for your next step.<br><span lang="ko">당신에게 전하는 마음을 열어보세요.</span></p>
+        <form id="unlock-form" novalidate>
+          <label for="passcode">YOUR PASSWORD <span aria-hidden="true">↘</span></label>
+          <div class="input-row"><input id="passcode" name="passcode" type="password" autocomplete="off" required spellcheck="false" aria-describedby="lock-error" placeholder="PASSWORD"><button type="submit">UNLOCK ↗</button></div>
+          <p class="lock-error" id="lock-error" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="lock-foot">FROM THE 7TH COHORT <span>2026 / BUSAN</span></p>
+    </section>
+    <section class="paper-view" id="paper-view" hidden aria-labelledby="paper-title">
+      <div class="paper-hero"><p class="paper-kicker">[ 06 ] / ROLLING PAPER</p><h2 id="paper-title" tabindex="-1"></h2><p class="paper-subtitle">A LITTLE MORE MOMENTUM<br><span lang="ko">7기가 전하는 마음</span></p><div class="paper-count" id="paper-count"></div></div>
+      <div class="letters" id="letters"></div>
+      <footer class="paper-footer"><span>THE MOMENTUM CONTINUES.</span><a href="index.html#profiles">BACK TO [ 06 ] ↗</a></footer>
+    </section>
+  </main>
+  <script src="rolling-paper-data.js"></script><script src="letter.js"></script>
+</body>
+</html>
