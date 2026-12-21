@@ -13,58 +13,13 @@ const profiles=$('.profiles'),profileTrack=$('#profile-track');
 const cards=[...document.querySelectorAll('.profile-card')];
 const nameField=$('.name-field'),nameChips=[...document.querySelectorAll('.name-chip')];
 const spreadPoints=[[402,272],[918,466],[341,117],[854,110],[1142,113],[92,287],[298,419],[809,647],[638,206],[1085,242],[204,532],[461,619],[663,532],[1085,625],[1183,422]];
-const mobileSpread=[[.10,.28],[.70,.62],[.62,.17],[.70,.27],[.40,.12],[.05,.47],[.28,.53],[.66,.59],[.50,.44],[.72,.42],[.10,.66],[.24,.76],[.45,.65],[.70,.79],[.62,.70]];
+const mobileSpread=[[.04,.30],[.66,.66],[.56,.22],[.66,.30],[.38,.14],[.05,.14],[.35,.30],[.58,.74],[.68,.14],[.18,.22],[.07,.66],[.22,.74],[.38,.66],[.42,.82],[.05,.82]];
 const binaryCanvas=$('.binary-canvas'),binaryCtx=binaryCanvas.getContext('2d');
 const solidNumber=$('.solid-number');
 let binaryParticles=[],binaryCentroids=[],binaryScale=1,binaryFontSize=120;
 const progress=$('.progress span'),cursor=$('.cursor-horse'),cursorTrail=$('.cursor-trail');
 let sequenceState='idle',sequencePhase=0,settleUntil=0;
 let bridgeAllowed=false;
-let visualHold='pending',lastPageY=scrollY,touchCanReleaseVisual=false;
-let visualReady=false,visualIdleTimer=0;
-const visualPauseY=()=>visual.offsetTop+(visual.offsetHeight-innerHeight)*.78;
-function armVisualAfterIdle(){
-  clearTimeout(visualIdleTimer);
-  visualIdleTimer=setTimeout(()=>{visualReady=true;},170);
-}
-function enterVisualHold(){
-  visualHold='holding';
-  visualReady=false;
-  visual.classList.add('is-paused');
-  armVisualAfterIdle();
-  scrollTo(0,visualPauseY());
-}
-function releaseVisualHold(distance){
-  visualHold='released';
-  visual.classList.remove('is-paused');
-  clearTimeout(visualIdleTimer);
-  scrollBy(0,distance);
-}
-function interceptVisualWheel(event){
-  if(reduced)return false;
-  const pauseY=visualPauseY();
-  if(event.deltaY<0){
-    if(visualHold==='holding'){
-      visualHold='pending';
-      visual.classList.remove('is-paused');
-      clearTimeout(visualIdleTimer);
-    }
-    return false;
-  }
-  if(event.deltaY<=0)return false;
-  if(visualHold==='holding'){
-    event.preventDefault();
-    if(visualReady)releaseVisualHold(Math.max(120,event.deltaY));
-    else armVisualAfterIdle();
-    return true;
-  }
-  const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
-  if(visualHold==='pending'&&scrollY<=pauseY&&scrollY+delta>=pauseY-4){
-    event.preventDefault();enterVisualHold();return true;
-  }
-  return false;
-}
-
 function stageProgress(element){
   const distance=element.offsetHeight-innerHeight;
   return distance>0?clamp(-element.getBoundingClientRect().top/distance):0;
@@ -76,20 +31,26 @@ function sizeBinaryCanvases(){
   binaryScale=ratio;
   binaryCanvas.width=Math.max(1,Math.round(nameField.clientWidth*ratio));
   binaryCanvas.height=Math.max(1,Math.round(nameField.clientHeight*ratio));
-  binaryFontSize=Math.min(120,Math.max(54,nameField.clientWidth*.0833));
   rebuildBinary();
 }
 function rebuildBinary(){
   const mask=document.createElement('canvas');
   mask.width=binaryCanvas.width;mask.height=binaryCanvas.height;
   const m=mask.getContext('2d');
+  /* 모바일: 숫자를 화면 폭의 약 80%까지 키우고 촘촘하게 샘플링해야 0·1 조각으로 [ 06 ]이 읽힌다 */
+  const w=nameField.clientWidth,narrow=w<900;
+  m.font='100px D2Coding';
+  const per100=Math.max(1,m.measureText('[ 06 ]').width);
+  binaryFontSize=narrow?Math.min(120,w*.8/(per100/100)):Math.min(120,Math.max(54,w*.0833));
+  solidNumber.style.fontSize=binaryFontSize+'px';
   m.fillStyle='#fff';
   m.font=(binaryFontSize*binaryScale)+'px D2Coding';
   m.textAlign='center';m.textBaseline='middle';
   const solidText='[ 06 ]';
   m.fillText(solidText,mask.width/2,mask.height/2);
+  {m.strokeStyle='#fff';m.lineWidth=binaryFontSize*(narrow?.045:.03)*binaryScale;m.strokeText(solidText,mask.width/2,mask.height/2);}
   const pixels=m.getImageData(0,0,mask.width,mask.height).data;
-  const step=Math.max(5,Math.round(8*binaryScale));
+  const step=narrow?Math.max(4,Math.round(4.6*binaryScale)):Math.max(5,Math.round(6.5*binaryScale));
   binaryParticles=[];
   const ownerOrder=[0,2,3,4,5,6,7,8,9,10,11,12,13,14,1];
   const totals=Array.from({length:15},()=>({x:0,y:0,count:0}));
@@ -125,7 +86,7 @@ function renderBinary(p,mobile,owners){
   if(p<.23||p>.90)return;
   binaryCtx.setTransform(binaryScale,0,0,binaryScale,0,0);
   binaryCtx.fillStyle='#fff';
-  binaryCtx.font=(mobile?7:8)+'px D2Coding';
+  binaryCtx.font=(mobile?6:7.5)+'px D2Coding';
   binaryCtx.textAlign='center';binaryCtx.textBaseline='middle';
   const solid=ease(clamp((p-.82)/.07));
   binaryParticles.forEach(particle=>{
@@ -180,13 +141,15 @@ function renderNameField(){
 }
 function startSequence(){
   if(reduced||sequenceState!=='idle')return;
-  sequenceState='running';
+  sequenceState='running';updateGuide();
   intro.classList.add('is-departing');
   sequence.classList.add('is-running');
   setTimeout(()=>{
+    if(sequenceState!=='running')return;
     scrollTo(0,sequence.offsetTop);
     const start=performance.now(),duration=6000;
     function frame(now){
+      if(sequenceState!=='running')return;
       sequencePhase=clamp((now-start)/duration);
       renderSequence();
       const arrival=clamp((sequencePhase-.88)/.12);
@@ -199,69 +162,176 @@ function startSequence(){
         bridgeAllowed=false;
         const originRect=bridgeOrigin.getBoundingClientRect();
         bridgeStart={x:originRect.left,y:originRect.top};
-        settleUntil=performance.now()+1100;
+        settleUntil=performance.now()+1100;setTimeout(updateGuide,1150);
         update();
       }
     }
     requestAnimationFrame(frame);
   },630);
 }
+/* ── 장면 단위 자동 스크롤 ──
+   한 번의 휠·스와이프·키 입력으로 다음(또는 이전) 장면이 완성되는 지점까지
+   연출을 자동 재생하며 이동한다. 지점은 화면 크기에 따라 매번 다시 계산한다. */
+const visualPauseY=()=>visual.offsetTop+(visual.offsetHeight-innerHeight)*.78;
+const easeSine=t=>-(Math.cos(Math.PI*t)-1)/2;
+const stageY=(el,p)=>el.offsetTop+Math.max(0,el.offsetHeight-innerHeight)*p;
+function invertEase(target){let lo=0,hi=1;for(let i=0;i<24;i++){const mid=(lo+hi)/2;if(ease(mid)<target)lo=mid;else hi=mid;}return (lo+hi)/2;}
+function sceneStops(){
+  const ih=innerHeight,mobile=innerWidth<=760,stops=[{y:0}];
+  stops.push({y:sequenceEnd.offsetTop});
+  stops.push({y:stageY(definition,.72)});
+  stops.push({y:visualPauseY(),min:2600});
+  const inner=collage.firstElementChild,collageEnd=collage.offsetTop+collage.offsetHeight-ih;
+  /* 콜라주는 한 화면 레이아웃: 제목·사진·시가 모두 나타난 지점에서 한 번만 멈춘다 */
+  stops.push({y:Math.min(collageEnd,collage.offsetTop-ih+.92*(ih+inner.offsetHeight*.30)),min:1800});
+  stops.push({y:stageY(rolling,1)}); /* 고정된 소개 화면의 끝: 다음 입력 때 바로 이름 연출 시작 */
+  stops.push({y:stageY(transition,.895),min:6200});
+  stops.push({y:profiles.offsetTop,min:2400}); /* 프로필(편지) 구간은 자유 스크롤: 입구에서만 멈춘다 */
+  const max=document.documentElement.scrollHeight-ih;
+  return stops.map(s=>({...s,y:Math.round(clamp(s.y,0,max))})).sort((a,b)=>a.y-b.y);
+}
+const rolling=$('.rolling');
+let autoScrolling=false,autoEnd=0,lastWheelAt=0;
+function engineActive(){return !reduced&&sequenceState!=='running'&&scrollY>=sequenceEnd.offsetTop-8;}
+/* 프로필(편지) 구간 안에서는 데스크톱·모바일 모두 평소처럼 스크롤하고, 맨 위에서 위로 올릴 때만 이전 장면으로 */
+const inFreeZone=dir=>scrollY>=profiles.offsetTop-4&&!(dir<0&&scrollY<=profiles.offsetTop+4);
+
+/* ── 우측 하단 스크롤 안내 ── */
+const guide=$('.scroll-guide'),guideEn=$('.sg-en'),guideKo=$('.sg-ko');
+const coarse=matchMedia('(pointer:coarse)').matches;
+let guideKey='';
+function updateGuide(){
+  if(reduced){guide.hidden=true;return;}
+  const mobile=innerWidth<=760,max=document.documentElement.scrollHeight-innerHeight;
+  const playing=autoScrolling||sequenceState==='running'||performance.now()<settleUntil;
+  const inProfiles=scrollY>=profiles.offsetTop-4;
+  let state,en,ko;
+  if(performance.now()<hintUntil){state='hint';en='TAP KDM+ BUSAN ↖';ko='처음부터 다시 보려면 왼쪽 위 로고를 눌러 주세요';}
+  else if(playing){state='playing';en='PLAYING';ko='장면이 재생되는 중이에요. 잠시만 기다려 주세요';}
+  else if(inProfiles&&(mobile||scrollY>=max-4)){state='done';en=coarse?'TAP A NAME':'CLICK A NAME';ko='이름을 누르면 편지가 열려요';}
+  else if(inProfiles){state='side';en='SCROLL →';ko='스크롤해서 이름을 찾고, 누르면 편지가 열려요';}
+  else{state='next';en=coarse?'SWIPE UP ONCE':'SCROLL ONCE';ko=coarse?'한 번만 밀어 올리면 다음 장면이 재생돼요':'한 번만 스크롤하면 다음 장면이 재생돼요';}
+  if(state+en===guideKey)return;
+  guideKey=state+en;
+  guide.dataset.state=state;guideEn.textContent=en;guideKo.textContent=ko;
+}
+/* ── 편지(프로필) 구간 잠금 ──
+   한 번 프로필까지 내려오면 위로 올려도 인트로·장면으로 돌아가지 않는다.
+   처음부터 다시 보려면 왼쪽 위 KDM+ BUSAN 로고를 누른다. 편지 화면에서 돌아올 때도 유지. */
+const LOCK_KEY='kdm-letters-locked';
+let lettersLocked=sessionStorage.getItem(LOCK_KEY)==='1'||location.hash==='#profiles';
+let autoToken=0,hintUntil=0;
+/* 잠기면 프로필 위의 장면을 문서에서 빼 둔다(body.letters-only).
+   스크롤을 강제로 되돌리지 않으므로 휴대폰 관성 스크롤과 싸우며 떨리거나 맨 위까지 밀려 인트로가 재생되는 일이 없다. */
+function applyLettersOnly(on){
+  if(document.body.classList.contains('letters-only')===on)return;
+  const offset=scrollY-profiles.offsetTop;
+  document.body.classList.toggle('letters-only',on);
+  if(on)scrollTo({top:Math.max(0,offset),behavior:'instant'});
+}
+function lockLetters(){
+  if(!lettersLocked){lettersLocked=true;sessionStorage.setItem(LOCK_KEY,'1');}
+  applyLettersOnly(true);
+}
+function guardLetters(){
+  if(reduced||autoScrolling)return;
+  if(scrollY>=profiles.offsetTop-4)lockLetters();
+}
+function showLogoHint(){hintUntil=performance.now()+2800;updateGuide();setTimeout(updateGuide,2850);}
+function restartIntro(){
+  lettersLocked=false;sessionStorage.removeItem(LOCK_KEY);
+  applyLettersOnly(false);sizeBinaryCanvases();
+  autoToken++;autoScrolling=false;document.body.classList.remove('is-auto');
+  sequenceState='idle';sequencePhase=0;settleUntil=0;bridgeAllowed=false;bridgeStart=null;
+  intro.classList.remove('is-departing');sequence.classList.remove('is-running');
+  renderSequence();
+  history.replaceState(null,'',location.pathname+location.search);
+  scrollTo({top:0,behavior:'instant'});
+  hintUntil=0;update();
+}
+document.querySelector('.site-header a[href="#intro"]').addEventListener('click',e=>{e.preventDefault();restartIntro();});
+function goScene(dir){
+  if(autoScrolling)return;
+  let stops=sceneStops();const y=scrollY;
+  if(lettersLocked)stops=stops.filter(s=>s.y>=profiles.offsetTop-4);
+  const target=dir>0?stops.find(s=>s.y>y+4):[...stops].reverse().find(s=>s.y<y-4);
+  if(!target){if(dir<0&&lettersLocked)showLogoHint();return;}
+  if(dir>0&&sequenceState==='done')bridgeAllowed=true;
+  const from=y,distance=target.y-from,screens=Math.abs(distance)/innerHeight;
+  const back=dir<0;
+  const duration=back?clamp(500+screens*260,650,1600):Math.max(target.min||0,clamp(700+screens*620,900,4600));
+  autoScrolling=true;document.body.classList.add('is-auto');updateGuide();
+  const start=performance.now(),token=++autoToken;
+  (function frame(now){
+    if(token!==autoToken)return;
+    const t=clamp((now-start)/duration);
+    scrollTo({top:from+distance*easeSine(t),behavior:'instant'});
+    update();
+    if(t<1)requestAnimationFrame(frame);
+    else{autoScrolling=false;autoEnd=performance.now();document.body.classList.remove('is-auto');guardLetters();updateGuide();}
+  })(start);
+}
 function interceptForward(event){
   if(reduced)return;
   if(sequenceState==='running'||performance.now()<settleUntil){event.preventDefault();return;}
-  if(interceptVisualWheel(event))return;
-  if(event.deltaY<=0)return;
-  if(sequenceState==='done'&&!bridgeAllowed&&scrollY>=sequenceEnd.offsetTop-innerHeight*.1){
-    bridgeAllowed=true;
+  if(!engineActive()){
+    if(event.deltaY>0&&sequenceState==='idle'){event.preventDefault();startSequence();}
+    return;
   }
-  if(sequenceState==='idle'&&scrollY<sequenceEnd.offsetTop){
-    event.preventDefault();startSequence();
-  }
+  const dirW=(Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX)>0?1:-1;
+  if(inFreeZone(dirW))return;
+  event.preventDefault();
+  const now=performance.now(),gap=now-lastWheelAt;lastWheelAt=now;
+  if(autoScrolling)return;
+  const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
+  if(Math.abs(delta)<3)return;
+  if(gap<200&&now-autoEnd<1400)return; /* 트랙패드 관성으로 연달아 넘어가지 않도록 */
+  goScene(delta>0?1:-1);
 }
 addEventListener('wheel',interceptForward,{passive:false});
-let touchY=0;
+let touchX=0,touchY=0,touchUsed=false;
 addEventListener('touchstart',e=>{
-  touchY=e.touches[0]?.clientY??0;
-  touchCanReleaseVisual=visualHold==='holding'&&visualReady;
+  touchX=e.touches[0]?.clientX??0;touchY=e.touches[0]?.clientY??0;touchUsed=false;
 },{passive:true});
 addEventListener('touchmove',e=>{
   if(reduced)return;
   if(sequenceState==='running'||performance.now()<settleUntil){e.preventDefault();return;}
-  const downward=touchY-(e.touches[0]?.clientY??touchY)>12;
-  if(visualHold==='holding'){
-    if(!downward){visualHold='pending';visual.classList.remove('is-paused');return;}
-    if(touchCanReleaseVisual){visualHold='released';visual.classList.remove('is-paused');return;}
-    e.preventDefault();return;
-  }
-  if(downward&&visualHold==='pending'&&scrollY>=visualPauseY()-35&&scrollY<=visualPauseY()){
-    e.preventDefault();enterVisualHold();return;
-  }
-  if(downward&&sequenceState==='done'&&!bridgeAllowed&&scrollY>=sequenceEnd.offsetTop-innerHeight*.1)bridgeAllowed=true;
-  if(downward&&sequenceState==='idle'&&scrollY<sequenceEnd.offsetTop){e.preventDefault();startSequence();}
-},{passive:false});
-addEventListener('keydown',e=>{
-  if(reduced||!['ArrowDown','PageDown',' '].includes(e.key))return;
-  if(sequenceState==='running'||performance.now()<settleUntil){e.preventDefault();return;}
-  if(visualHold==='holding'){
-    e.preventDefault();
-    if(!e.repeat&&visualReady)releaseVisualHold(innerHeight*.45);
+  const t=e.touches[0];if(!t)return;
+  const dx=touchX-t.clientX,dy=touchY-t.clientY;
+  if(!engineActive()){
+    if(dy>12&&sequenceState==='idle'){e.preventDefault();startSequence();}
     return;
   }
-  if(visualHold==='pending'&&scrollY>=visualPauseY()-35&&scrollY<=visualPauseY()){
-    e.preventDefault();enterVisualHold();return;
+  if(!autoScrolling&&scrollY>=profiles.offsetTop-4&&(Math.abs(dy)<=6||inFreeZone(dy>0?1:-1)))return;
+  e.preventDefault();
+  if(touchUsed||autoScrolling)return;
+  const inProfiles=scrollY>=profiles.offsetTop-4;
+  const horizontal=inProfiles&&Math.abs(dx)>Math.abs(dy);
+  const d=horizontal?dx:dy;
+  if(Math.abs(d)<28)return;
+  touchUsed=true;goScene(d>0?1:-1);
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(reduced||e.altKey||e.ctrlKey||e.metaKey)return;
+  const next=['ArrowDown','PageDown','ArrowRight'].includes(e.key)||(e.key===' '&&!e.shiftKey);
+  const prev=['ArrowUp','PageUp','ArrowLeft'].includes(e.key)||(e.key===' '&&e.shiftKey);
+  if(!next&&!prev)return;
+  if(sequenceState==='running'||performance.now()<settleUntil){e.preventDefault();return;}
+  if(!engineActive()){
+    if(next&&sequenceState==='idle'){e.preventDefault();startSequence();}
+    return;
   }
-  if(sequenceState==='done'&&!bridgeAllowed&&scrollY>=sequenceEnd.offsetTop-innerHeight*.1)bridgeAllowed=true;
-  if(sequenceState==='idle'&&scrollY<sequenceEnd.offsetTop){e.preventDefault();startSequence();}
+  if(inFreeZone(next?1:-1))return;
+  e.preventDefault();
+  if(!e.repeat)goScene(next?1:-1);
 });
 function update(){
   const max=document.documentElement.scrollHeight-innerHeight;
   progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
   if(reduced)return;
-  const pauseY=visualPauseY(),visualEnd=visual.offsetTop+visual.offsetHeight-innerHeight;
-  if(visualHold==='released'&&scrollY<pauseY-40)visualHold='pending';
-  if(visualHold==='pending'&&scrollY>=pauseY&&scrollY<=visualEnd+2&&scrollY>lastPageY+1)enterVisualHold();
-  if(visualHold==='holding'&&Math.abs(scrollY-pauseY)>2)scrollTo(0,pauseY);
-  lastPageY=scrollY;
+  guardLetters();
+  visual.classList.toggle('is-paused',Math.abs(scrollY-visualPauseY())<6);
+  updateGuide();
   if(sequenceState==='done'&&scrollY<intro.offsetTop+innerHeight*.35){
     sequenceState='idle';sequencePhase=0;bridgeAllowed=false;bridgeStart=null;renderSequence();intro.classList.remove('is-departing');
   }
@@ -321,8 +391,9 @@ function update(){
   });
 }
 let scheduled=false;
-addEventListener('scroll',()=>{if(!scheduled)requestAnimationFrame(()=>{update();scheduled=false;});scheduled=true;},{passive:true});
+addEventListener('scroll',()=>{guardLetters();if(!scheduled)requestAnimationFrame(()=>{update();scheduled=false;});scheduled=true;},{passive:true});
 addEventListener('resize',()=>{sizeBinaryCanvases();renderSequence();update();});
+if(lettersLocked&&!reduced)applyLettersOnly(true);
 sizeBinaryCanvases();renderSequence();update();
 document.fonts?.load('120px D2Coding').then(()=>{rebuildBinary();update();});
 if(matchMedia('(pointer:fine)').matches&&!reduced){

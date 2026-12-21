@@ -117,3 +117,105 @@
 .celebration-visual.is-paused .visual-continue-cue{opacity:.85}
 @media(pointer:fine){.profile-card{cursor:none}}
 @media(max-width:760px),(prefers-reduced-motion:reduce){.cursor-horse,.cursor-trail{display:none}}
+
+/* ── 모바일 가독성·터치 개선 ── */
+@media(max-width:760px){
+  .site-header{font-size:11px;height:52px}
+  .site-header a{padding:12px 0}
+  .sequence-pair p{font-size:13px}.sequence-pair p[lang=ko]{font-size:12px}
+  .side-label,.sequence-end{font-size:12px}
+  .momentum-copy p,.rolling-copy p{font-size:13px;line-height:1.5}
+  .momentum-copy p[lang=ko],.rolling-copy p[lang=ko]{font-size:12px;line-height:1.6}
+  .definition-en{font-size:13px}.definition-ko{font-size:12px;line-height:1.6}
+  .celebration-message p{font-size:14px}.celebration-message p[lang=ko]{font-size:12px;line-height:1.6}
+  .celebration-three-en{font-size:13px}.celebration-three-ko{font-size:12px;line-height:1.6}
+  .rolling-cue,.visual-continue-cue,.scroll-cue{font-size:11px}
+  /* 6기 프로필: 가로 흐름 대신 2열 카드 목록 (자유 스크롤) */
+  .profiles{height:auto}
+  .profile-sticky{position:relative;height:auto;min-height:100svh;overflow:visible;padding:84px 20px 64px}
+  .profile-heading{position:static;margin-bottom:30px;font-size:11px}
+  .profile-heading span:last-child{display:none}
+  .profile-track{position:static;width:auto;height:auto;transform:none!important;background:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 16px}
+  .profile-origin{display:none}
+  .profile-card{position:relative;left:auto!important;top:auto!important;width:auto;transform:none!important;opacity:1!important;padding:12px 0 4px}
+  .profile-card small{font-size:12px}
+  .profile-card h3{font-size:22px;margin-top:16px}
+  .profile-card p{font-size:13px;margin-top:10px;opacity:.55}
+  .profile-open{display:inline-block;margin-top:14px;padding:8px 0;font-size:12px}
+  .profile-card:active{opacity:.6!important}
+  .profile-finish{grid-column:1/-1;position:static;font-size:20px;margin-top:24px}
+}
+
+/* ── 우측 하단 스크롤 안내 ── */
+.scroll-guide{position:fixed;z-index:90;right:clamp(18px,2.7vw,40px);bottom:clamp(18px,3.2vh,32px);display:flex;align-items:center;gap:12px;color:#fff;mix-blend-mode:difference;pointer-events:none;font-family:var(--mono);letter-spacing:-.03em;text-align:right;transition:opacity .35s ease}
+.scroll-guide[hidden]{display:none}
+.sg-text{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.sg-en{font-weight:400;font-size:12px}
+.sg-ko{font-size:11px;opacity:.7;font-family:var(--ko)}
+.sg-icon{position:relative;flex:none;width:22px;height:34px;border:1px solid currentColor;border-radius:12px}
+.sg-icon:after{content:'';position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:currentColor;animation:sgWheel 1.6s ease-in-out infinite}
+.scroll-guide[data-state=side] .sg-icon:after{animation-name:sgSide;top:50%;left:7px;width:7px;height:2px;margin:-1px 0 0}
+.scroll-guide[data-state=playing] .sg-icon{border-radius:50%;width:12px;height:12px;border:0;background:currentColor;animation:sgPulse 1s ease-in-out infinite}
+.scroll-guide[data-state=playing] .sg-icon:after,.scroll-guide[data-state=done] .sg-icon:after{display:none}
+.scroll-guide[data-state=done] .sg-icon{display:none}
+.scroll-guide[data-state=playing] .sg-text{opacity:.75}
+@keyframes sgWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@keyframes sgSide{0%{transform:translateX(0);opacity:1}70%{transform:translateX(7px);opacity:0}100%{opacity:0}}
+@keyframes sgPulse{50%{transform:scale(.55);opacity:.4}}
+@media(pointer:coarse){.sg-icon{width:20px;height:30px}.scroll-guide:not([data-state=side]) .sg-icon:after{animation-name:sgSwipe;top:auto;bottom:6px}}
+@keyframes sgSwipe{0%{transform:translateY(0);opacity:1}70%{transform:translateY(-12px);opacity:0}100%{opacity:0}}
+@media(max-width:760px){.scroll-guide{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}.sg-en{font-size:11px}.sg-ko{font-size:11px}}
+/* 기존 개별 안내는 통합 안내로 대체 */
+.rolling-cue,.visual-continue-cue{display:none}
+.scroll-guide[data-state=hint] .sg-icon{display:none}
+.scroll-guide[data-state=hint] .sg-text{animation:sgNudge .5s ease 2}
+@keyframes sgNudge{30%{transform:translateX(-6px)}70%{transform:translateX(3px)}}
+@media(max-width:760px){
+  .scroll-guide[data-state=done]{display:none}
+  .scroll-guide[data-state=hint]{mix-blend-mode:normal;color:#000;background:#fff;border:1px solid #000;padding:10px 12px}
+}
+
+/* ── Momentum 콜라주: 한 화면 레이아웃 (스크롤 한 번에 완성) ── */
+.celebration-three{height:170svh;overflow:clip}
+.celebration-three .celebration-three-inner{position:sticky;top:0;height:100svh;min-height:560px;width:min(100%,1440px);margin:0 auto;display:flex;flex-direction:column;padding:clamp(76px,11svh,112px) 6% clamp(30px,6svh,64px) 16.6%}
+.celebration-three .c3-copy{flex:none}
+.celebration-three .celebration-three-inner h2,.celebration-three .celebration-three-en,.celebration-three .celebration-three-ko,.celebration-three .c3-collage img,.celebration-three .collage-poem{position:static;left:auto;top:auto;margin:0}
+.celebration-three .celebration-three-inner h2{font-size:clamp(36px,3.5vw,50px)}
+.c3-lines{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 56px;margin-top:clamp(20px,3.4svh,40px)}
+.celebration-three .celebration-three-en{font-size:clamp(14px,1.25vw,18px)}
+.celebration-three .celebration-three-ko{font-size:clamp(12px,1vw,14px)}
+.c3-collage{flex:1;min-height:0;container-type:size;display:flex;align-items:stretch;gap:clamp(12px,1.6vw,24px);margin-top:clamp(22px,4.2svh,50px)}
+.celebration-three .c3-collage img{display:block;width:auto;max-width:none;object-fit:cover}
+.celebration-three .collage-main{height:min(100cqh,54cqw);aspect-ratio:525/703;align-self:flex-start}
+.celebration-three .collage-left{align-self:flex-end;height:min(42cqh,20cqw);aspect-ratio:211/282;margin-bottom:max(0px,calc(100cqh - min(100cqh,54cqw)))}
+.c3-side{display:flex;flex-direction:column;justify-content:space-between;height:min(100cqh,54cqw);min-width:0}
+.celebration-three .collage-right{height:min(42cqh,20cqw);aspect-ratio:211/282}
+.celebration-three .collage-poem{font-size:clamp(14px,1.4vw,20px)}
+@media(max-width:760px){
+  .celebration-three{height:150svh;padding-bottom:0;overflow:clip}
+  .celebration-three .celebration-three-inner{min-height:0;height:100svh;padding:70px 20px 26px}
+  .celebration-three .celebration-three-inner h2{font-size:30px}
+  .c3-lines{display:block;margin-top:16px}
+  .c3-lines br{display:none}
+  .celebration-three .celebration-three-en{font-size:12.5px;line-height:1.5}
+  .celebration-three .celebration-three-ko{font-size:12px;line-height:1.6;margin-top:10px}
+  .c3-collage{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto 1fr;justify-content:start;align-content:start;gap:8px;margin-top:20px}
+  .c3-side{display:contents}
+  .celebration-three .collage-main{grid-column:1;grid-row:1/3;height:min(83cqw,calc(100cqh - 52px));align-self:start}
+  .celebration-three .collage-right{grid-column:2;grid-row:1;height:min(45cqw,calc(50cqh - 30px))}
+  .celebration-three .collage-left{grid-column:2;grid-row:2;align-self:start;height:min(45cqw,calc(50cqh - 30px));margin:0}
+  .celebration-three .collage-poem{grid-column:1/3;grid-row:3;margin:2px 0 0;font-size:12px;line-height:1.4;display:flex;flex-wrap:wrap;gap:0 .45em}
+  .celebration-three .collage-poem span{display:inline;transform:none!important}
+  .celebration-three .collage-poem .poem-gap{display:none}
+}
+/* 프로필(편지) 구간: 가로로 지나가는 선 제거 */
+.profile-track{background:none}
+.profile-origin i{display:none}
+/* 콜라주 시: 큰 사진과 겹치지 않게 간격 확보 */
+.celebration-three .collage-poem{padding-left:clamp(36px,3.4vw,56px)}
+@media(max-width:760px){.celebration-three .collage-poem{padding-left:0;margin-top:14px}}
+/* 우측 하단 스크롤 안내와 겹치지 않게 아래 여백 확보 */
+.celebration-three .celebration-three-inner{padding-bottom:clamp(76px,10svh,104px)}
+@media(max-width:760px){.celebration-three .celebration-three-inner{padding-bottom:76px}}
+/* 편지 구간 잠금: 위쪽 장면을 빼고 프로필만 남김 (로고를 누르면 복구) */
+body.letters-only main>section:not(.profiles),body.letters-only .momentum-bridge{display:none}
